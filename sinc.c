@@ -252,9 +252,12 @@ static void *cliente(void *arg) {
     int id = (int)(long)arg;
     pthread_barrier_wait(&largada);
     for (;;) {
-        if (vagas <= 0) break;                       /* consulta: ainda há vaga? */
-        confirma_pagamento();
         pthread_mutex_lock(&trava_vagas);
+        if (vagas <= 0) {
+            pthread_mutex_unlock(&trava_vagas);
+            break;
+        }
+        confirma_pagamento();
         vagas--;                                     /* reserva */
         reservas_cli[id]++;
         pthread_mutex_unlock(&trava_vagas);
@@ -350,7 +353,7 @@ static void buffer_cmd(const Param *p) {
     if (!buf || !ocupado) falha("calloc", ENOMEM);
 
     sem_init(&vazios, 0, (unsigned)tam_buf);        /* posições livres           */
-    sem_init(&cheios, 0, (unsigned)tam_buf);        /* itens prontos             */
+    sem_init(&cheios, 0, 0);                        /* nenhum item pronto         */
     sem_init(&mutex_buf, 0, 1);                     /* semáforo binário (mutex)  */
 
     printf("\nBuffer de %d posições, %d produtor(es) com %d itens cada (valores 1, 2, ..., %d)\n"
@@ -413,8 +416,8 @@ static void *transferidor(void *arg) {
     pthread_barrier_wait(&largada);
     for (int k = 0; k < transf_por_thread; k++) {
         if (op_garcom) sem_wait(&garcom);
-        int primeira = origem;                                /* trava a conta de origem... */
-        int segunda = destino;                                /* ...e depois a de destino   */
+        int primeira = origem < destino ? origem : destino;
+        int segunda = origem < destino ? destino : origem;
         pega(th, primeira);
         for (volatile int i = 0; i < 200; i++) { }           /* confere o saldo */
         pega(th, segunda);
@@ -502,9 +505,8 @@ typedef struct {
     long soma;                    /* o consumidor soma os valores que retira          */
     volatile long produzidos, consumidos;
     volatile int fase_prod, fase_cons;   /* o que cada processo está fazendo agora    */
+    sem_t sem_vazios, sem_cheios, sem_mutex; /* semáforos visíveis aos dois processos */
 } Compart;
-
-static sem_t sem_vazios, sem_cheios, sem_mutex;   /* os três semáforos do modo processos */
 
 static const char *FASE[] = { "rodando", "esperando uma posição vazia", "esperando um item",
                               "esperando o mutex", "terminou" };
@@ -524,7 +526,7 @@ static void processos(const Param *p, const char *mat) {
     close(fd);
     memset(r, 0, sizeof *r);
 
-    sem_t *vazios_p = &sem_vazios, *cheios_p = &sem_cheios, *mutex_p = &sem_mutex;
+    sem_t *vazios_p = &r->sem_vazios, *cheios_p = &r->sem_cheios, *mutex_p = &r->sem_mutex;
     sem_init(vazios_p, 1, (unsigned)tam);       /* 1 = semáforo entre processos */
     sem_init(cheios_p, 1, 0);
     sem_init(mutex_p, 1, 1);

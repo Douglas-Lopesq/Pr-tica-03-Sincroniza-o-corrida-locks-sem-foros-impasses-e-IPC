@@ -1,0 +1,33 @@
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 13 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 82 12 2 1
+  reservas emitidas = 97   vagas restantes = 0
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 18 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 65 0 0 32
+  reservas emitidas = 97   vagas restantes = 0
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 23 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 0 0 89 8
+  reservas emitidas = 97   vagas restantes = 0
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 28 · CPUs 4
+
+Buffer de 6 posições, 2 produtor(es) com 5500 itens cada (valores 1, 2, ..., 5500)
+e 3 consumidor(es).
+  itens consumidos = 11000   soma dos valores consumidos = 30255500   (40.3 ms)
+  posições vazias lidas = 0   itens sobrescritos = 0   itens que sobraram no buffer = 0
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 34 · CPUs 4
+
+5 contas com saldo 1100 cada. A thread i transfere 1 da conta i para a conta i+1
+(a última, para a conta 0), 50000 vezes. Cada transferência trava as duas contas.
+  saldos finais: 1100 1100 1100 1100 1100
+  transferências = 250000   soma dos saldos = 5500   (141.4 ms)
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:53:07 · host bfeb0c988834 · pid 40 · CPUs 4
+
+Processos: um produtor envia 7400 itens (1, 2, ..., 7400) a um consumidor por um buffer
+de 6 posições em memória compartilhada (/dev/shm/sinc_20231094040020).
+  produtor: pid 41   consumidor: pid 42   (o pai, pid 40, só espera)
+  itens produzidos = 7400   consumidos = 7400   soma recebida pelo consumidor = 27383700   (20.4 ms)

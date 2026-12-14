@@ -1,0 +1,70 @@
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 23 · CPUs 4
+
+Sem proteção: 4 thread(s) fazem 370000 incrementos cada no mesmo contador.
+  contador final = 922279   (5.1 ms)
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 28 · CPUs 4
+
+Sem proteção: 4 thread(s) fazem 370000 incrementos cada no mesmo contador.
+  contador final = 1090886   (4.3 ms)
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 33 · CPUs 4
+
+Sem proteção: 4 thread(s) fazem 370000 incrementos cada no mesmo contador.
+  contador final = 408739   (3.5 ms)
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 38 · CPUs 4
+
+4 thread(s), 370000 incrementos cada, com 4 proteções diferentes:
+  proteção         contador final      tempo
+  nenhuma                    751554      7.7 ms
+  variável de trava        1453792     10.2 ms
+  pthread_mutex             1480000     69.2 ms
+  atômica                  1480000     28.8 ms
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 55 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 0 50 0 48
+  reservas emitidas = 98   vagas restantes = -1
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 60 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 0 0 46 52
+  reservas emitidas = 98   vagas restantes = -1
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 65 · CPUs 4
+
+4 cliente(s) disputam 97 vagas. Cada um reserva enquanto houver vaga.
+  reservas por cliente: 0 32 32 35
+  reservas emitidas = 99   vagas restantes = -2
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 70 · CPUs 4
+
+Buffer de 6 posições, 2 produtor(es) com 5500 itens cada (valores 1, 2, ..., 5500)
+e 3 consumidor(es).
+  itens consumidos = 11000   soma dos valores consumidos = 17191812   (40.3 ms)
+  posições vazias lidas = 4771   itens sobrescritos = 4767   itens que sobraram no buffer = 4
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:56 · host 5536a9b5514e · pid 76 · CPUs 4
+
+5 contas com saldo 1100 cada. A thread i transfere 1 da conta i para a conta i+1
+(a última, para a conta 0), 50000 vezes. Cada transferência trava as duas contas.
+
+*** IMPASSE: nenhuma operação concluída há 3 s (pid 76) ***
+  thread 0 (tid 77): transfere da conta 0 para a conta 1
+  thread 1 (tid 78): transfere da conta 1 para a conta 2
+  thread 2 (tid 79): transfere da conta 2 para a conta 3
+  thread 3 (tid 80): transfere da conta 3 para a conta 4
+  thread 4 (tid 81): transfere da conta 4 para a conta 0
+
+  Quem segura e quem espera:
+    thread 0 segura: conta 0   espera: conta 1 (com a thread 1)
+    thread 1 segura: conta 1   espera: conta 2 (com a thread 2)
+    thread 2 segura: conta 2   espera: conta 3 (com a thread 3)
+    thread 3 segura: conta 3   espera: conta 4 (com a thread 4)
+    thread 4 segura: conta 4   espera: conta 0 (com a thread 0)
+
+  Ciclo de espera: T0 -> T1 -> T2 -> T3 -> T4 -> T0
+matrícula 20231094040020 · conferência C124 · execução 2026-12-13 22:52:59 · host 5536a9b5514e · pid 82 · CPUs 4
+
+Processos: um produtor envia 7400 itens (1, 2, ..., 7400) a um consumidor por um buffer
+de 6 posições em memória compartilhada (/dev/shm/sinc_20231094040020).
+  produtor: pid 83   consumidor: pid 84   (o pai, pid 82, só espera)
+
+*** IMPASSE: nenhum item andou há 3 s ***
+  produtor   (pid 83): esperando uma posição vazia   (produziu 6)
+  consumidor (pid 84): esperando um item   (consumiu 0)
